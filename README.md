@@ -7,10 +7,10 @@ Doori turns a recorded drive into a mileage reimbursement claim, and handles the
 I wrote it to put the location engineering, offline-first design and module structure I care about into one app you can run. Every company, booking, card and amount in it is mock data. The part I care about most is the location pipeline, which has to cope with GPS jitter, spikes and spoofed fixes and still produce a distance you can defend.
 
 <!-- AUTOGEN:badges -->
-![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0--Beta2-7F52FF?logo=kotlin&logoColor=white)
-![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.13.0--beta02-4285F4?logo=jetpackcompose&logoColor=white)
-![AGP](https://img.shields.io/badge/AGP-9.6.0--alpha03-3DDC84?logo=android&logoColor=white)
-![Gradle](https://img.shields.io/badge/Gradle-9.9.0--rc--1-02303A?logo=gradle&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white)
+![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.13.0-4285F4?logo=jetpackcompose&logoColor=white)
+![AGP](https://img.shields.io/badge/AGP-9.6.0--alpha08-3DDC84?logo=android&logoColor=white)
+![Gradle](https://img.shields.io/badge/Gradle-9.9.3-02303A?logo=gradle&logoColor=white)
 <!-- /AUTOGEN:badges -->
 
 <!-- AUTOGEN:stats -->
