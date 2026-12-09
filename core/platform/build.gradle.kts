@@ -7,7 +7,7 @@ kotlin {
     android {
         namespace = "com.mileway.core.platform"
         compileSdk {
-            version = release(37) { minorApiLevel = 1 }
+            version = release(37) { minorApiLevel = 2 }
         }
         minSdk = 30
         // Run commonTest on the JVM host so the LocationNameResolver tests count toward the

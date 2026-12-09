@@ -20,6 +20,8 @@ wear-protolayout = "1.4.2"
 # kotlin 2.4.20 is correct; do not "fix" it back into a compound string.
 ksp = "2.3.15"
 room = "2.8.5"
+# Room 3 (androidx.room3) is the toolkit outbox's Room; MilewayDatabase stays on Room 2 (different packages).
+room3 = "3.0.3"
 sqlite-bundled = "2.8.0-alpha04"
 koin = "4.3.0-Beta1"
 # THE Compose Multiplatform version. foundation / runtime / ui / material3 / ui-tooling-preview
@@ -75,14 +77,14 @@ datetimeWheelPicker = "1.5.0"
 napier = "2.7.1"
 # V11 KMP/CMP migration (verified coords in .ralph/kmp-migration-map.md)
 coil3 = "3.7.0"
-markdownRenderer = "0.46.0"
+markdownRenderer = "0.47.0-rc01"
 webviewMultiplatform = "2.0.3"
 # 0.16/0.17 rewrote the API MapLibreSurface.kt uses (MaplibreMap takes a MapState from
 # rememberMapState, layers live in its content lambda, camera moves are MapState methods, the
 # overlay is a MapOverlayScope lambda); the surface was migrated in the 0.20 bump.
 # An Android render runtime is mandatory (maplibre-compose-android brings the FFI bindings but no
 # renderer): the OpenGL runtime is declared below and wired in core/maps-maplibre/build.gradle.kts.
-maplibreCompose = "0.20.0"
+maplibreCompose = "0.21.0"
 ktor = "3.6.2"
 # PLAN_V33 B1: :server (JVM-only Ktor backend) — Exposed/JDBC drivers/logging pinned fresh, no
 # prior catalog entry existed for any of these.
@@ -119,8 +121,7 @@ install-referrer = "2.2"
 # MilewayApplication.onCreate on 2026-08-13 — see the comment at the initialize() call there.
 kmpworkmanager = "3.5.0"
 # P7.5: AppFunctions — exposes start/stop-tracking, log-expense, today-summary to on-device agents.
-appfunctions = "1.0.0-alpha13"
-appfunctions-service = "1.0.0-alpha09"
+appfunctions = "1.1.0-alpha01"
 
 [libraries]
 # Kotlin
@@ -136,6 +137,7 @@ material = { module = "com.google.android.material:material", version.ref = "mat
 material-icons-extended = { module = "org.jetbrains.compose.material:material-icons-extended", version.ref = "materialIconsExtended" }
 material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-multiplatform" }
 room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+room3-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room3" }
 room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
 sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite-bundled" }
@@ -277,7 +279,6 @@ benchmark-macro-junit4 = { module = "androidx.benchmark:benchmark-macro-junit4",
 uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "uiautomator" }
 # P7.5: AppFunctions (Jetpack lib handles back-compat below API 36).
 androidx-appfunctions = { module = "androidx.appfunctions:appfunctions", version.ref = "appfunctions" }
-androidx-appfunctions-service = { module = "androidx.appfunctions:appfunctions-service", version.ref = "appfunctions-service" }
 androidx-appfunctions-compiler = { module = "androidx.appfunctions:appfunctions-compiler", version.ref = "appfunctions" }
 
 # --- V12 KMP storage + security ---

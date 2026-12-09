@@ -6,7 +6,7 @@ kotlin {
     android {
         namespace = "com.mileway.core.maps"
         compileSdk {
-            version = release(37) { minorApiLevel = 1 }
+            version = release(37) { minorApiLevel = 2 }
         }
         minSdk = 30
         // Enable JVM host execution of commonTest (CanvasRouteSurface's pure projection math)

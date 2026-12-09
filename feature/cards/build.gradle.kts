@@ -6,7 +6,7 @@ kotlin {
     android {
         namespace = "com.mileway.feature.cards"
         compileSdk {
-            version = release(37) { minorApiLevel = 1 }
+            version = release(37) { minorApiLevel = 2 }
         }
         minSdk = 30
         // P29.C.1: run commonTest (CardDetailViewModel KYC-completion test) on the JVM host.

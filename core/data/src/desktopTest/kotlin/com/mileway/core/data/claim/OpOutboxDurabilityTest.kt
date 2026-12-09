@@ -1,8 +1,9 @@
 package com.mileway.core.data.claim
 
-import androidx.room.Room
+import androidx.room3.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.siddharth.kmp.offlineoutbox.MIGRATION_1_2
+import com.siddharth.kmp.offlineoutbox.MIGRATION_2_3
 import com.siddharth.kmp.offlineoutbox.OutboxDatabase
 import com.siddharth.kmp.offlineoutbox.RoomOpOutbox
 import kotlinx.coroutines.Dispatchers
@@ -37,7 +38,7 @@ class OpOutboxDurabilityTest {
             .databaseBuilder<OutboxDatabase>(name = dbFile.absolutePath)
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.Default)
-            .addMigrations(MIGRATION_1_2)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
             .build()
 
     @After

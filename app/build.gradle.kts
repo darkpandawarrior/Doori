@@ -364,9 +364,6 @@ ksp {
     // Room: faster incremental processing; only reprocesses changed DAOs.
     arg("room.incremental", "true")
     arg("room.expandProjection", "true")
-    // P7.5: AppFunctions — aggregate all @AppFunction-annotated methods in this module into one
-    // generated registration (required by the compiler for AppSearch indexing to find them all).
-    arg("appfunctions:aggregateAppFunctions", "true")
 }
 
 // Compose compiler metrics/stability reports come from the shared convention plugin
@@ -593,7 +590,6 @@ dependencies {
     // P7.5: AppFunctions — exposes start/stop-tracking, log-expense, today-summary to on-device
     // agents (Gemini/Assistant). Jetpack lib handles back-compat below the targetSdk-36 platform API.
     implementation(libs.androidx.appfunctions)
-    implementation(libs.androidx.appfunctions.service)
     ksp(libs.androidx.appfunctions.compiler)
 
     // Tests

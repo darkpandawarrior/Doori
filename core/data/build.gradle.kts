@@ -14,7 +14,7 @@ kotlin {
     android {
         namespace = "com.mileway.core.data"
         compileSdk {
-            version = release(37) { minorApiLevel = 1 }
+            version = release(37) { minorApiLevel = 2 }
         }
         minSdk = 30
         withHostTest {}
@@ -35,6 +35,9 @@ kotlin {
             // Durable outbox + change-bus, extracted to kmp-toolkit (own separate Room DB — see
             // OutboxDatabase in the toolkit module; RoomSubmitOutbox/RoomChangeBus no longer live here).
             api("com.siddharth.kmp:offline-outbox:1.0.0")
+            // OutboxDatabase extends androidx.room3.RoomDatabase (toolkit moved to Room 3, kmp-toolkit #85); the
+            // toolkit declares room3 as `implementation`, so the supertype must be on this module's own classpath.
+            implementation(libs.room3.runtime)
             // PLAN_V33 A1: network wire DTOs physically live in :contract now (shared with the
             // future :server Ktor module) but kept their `com.mileway.core.data.model.network`
             // package name — `api` (not `implementation`) so every module that already depends on

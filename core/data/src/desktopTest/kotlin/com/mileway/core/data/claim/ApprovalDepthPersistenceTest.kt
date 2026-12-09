@@ -44,7 +44,7 @@ class ApprovalDepthPersistenceTest {
             val outboxFile = File.createTempFile("l11-outbox", ".db")
             val db = open(file)
             val outbox =
-                Room
+                androidx.room3.Room
                     .databaseBuilder<OutboxDatabase>(name = outboxFile.path)
                     .setDriver(BundledSQLiteDriver())
                     .setQueryCoroutineContext(Dispatchers.Default)

@@ -6,7 +6,7 @@ kotlin {
     android {
         namespace = "com.mileway.feature.events"
         compileSdk {
-            version = release(37) { minorApiLevel = 1 }
+            version = release(37) { minorApiLevel = 2 }
         }
         minSdk = 30
         // V29 P29.E: enable JVM host execution of commonTest for EventsRepository/EventDetailViewModel tests.

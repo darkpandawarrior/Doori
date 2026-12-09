@@ -6,7 +6,7 @@ kotlin {
     android {
         namespace = "com.mileway.feature.payments"
         compileSdk {
-            version = release(37) { minorApiLevel = 1 }
+            version = release(37) { minorApiLevel = 2 }
         }
         minSdk = 30
         // P29.C.6/C.7: run commonTest (payment state-machine + duplicate-detection tests) on the JVM host.

@@ -6,7 +6,7 @@ kotlin {
     android {
         namespace = "com.mileway.feature.travel"
         compileSdk {
-            version = release(37) { minorApiLevel = 1 }
+            version = release(37) { minorApiLevel = 2 }
         }
         minSdk = 30
         // Run this module's commonTest (repository + SearchProvider suites) on the JVM host,

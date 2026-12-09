@@ -1,10 +1,8 @@
 package com.mileway.appfunctions
 
 import androidx.appfunctions.AppFunctionAppUnknownException
-import androidx.appfunctions.AppFunctionContext
 import androidx.appfunctions.AppFunctionInvalidArgumentException
 import androidx.appfunctions.AppFunctionSerializable
-import androidx.appfunctions.service.AppFunction
 import com.mileway.core.data.watch.SnapshotCache
 import com.mileway.feature.logging.model.ExpenseCategory
 import com.mileway.feature.logging.model.ExpenseRecord
@@ -60,13 +58,12 @@ data class TodaySummary(
 )
 
 /**
- * Mileway's [AppFunction]s: a small, LLM-invokable surface over the same offline domain calls the
+ * The logic behind Mileway's AppFunctions: a small, LLM-invokable surface over the same offline domain calls the
  * app's own UI makes — [WatchFacade] (already the shared start/stop/summary seam both Wear OS and
  * the Quick Settings tile bind to, see `feature:tracking`'s `WatchFacade.kt`) for tracking, and
- * [ExpenseRepository] for logging an expense. Registered via [com.mileway.MilewayApplication]
- * implementing `AppFunctionConfiguration.Provider` (Koin resolves the dependencies; AppFunctions'
- * KSP-generated code looks up this enclosing-class instance through that factory, not through
- * constructor injection at call time).
+ * [ExpenseRepository] for logging an expense. Exposed to agents by [BaseMileageAppFunctionService], whose
+ * `@AppFunctionDeclaration` methods delegate here. A plain class on purpose: the service is a framework
+ * `Service` and cannot be built in a unit test, this can.
  *
  * No destructive/irreversible action is exposed without confirmation (skill constraint):
  * stopping a trip and logging an expense are both easily correctable afterward from the app's own
@@ -82,14 +79,8 @@ class MileageAppFunctions(
      * Required workflow: call [getTodaySummary] first if the user wants to know whether a trip is
      * already active — calling this while one is active leaves the existing trip running unchanged.
      *
-     * @param appFunctionContext The execution context.
-     *
-     * appFunctionContext is unused here but mandated by the AppFunctions contract — it
-     * MUST be the first parameter of every @AppFunction method (see the appfunctions skill).
      */
-    @Suppress("UnusedParameter")
-    @AppFunction(isDescribedByKDoc = true)
-    suspend fun startTrackingTrip(appFunctionContext: AppFunctionContext) {
+    suspend fun startTrackingTrip() {
         withContext(Dispatchers.IO) {
             runCatching { watchFacade.startTracking() }
                 .onFailure {
@@ -103,11 +94,8 @@ class MileageAppFunctions(
      * Stops the currently active mileage trip, if any.
      * This is a no-op (does not throw) when no trip is currently active.
      *
-     * @param appFunctionContext The execution context.
      */
-    @Suppress("UnusedParameter")
-    @AppFunction(isDescribedByKDoc = true)
-    suspend fun stopTrackingTrip(appFunctionContext: AppFunctionContext) {
+    suspend fun stopTrackingTrip() {
         withContext(Dispatchers.IO) {
             runCatching { watchFacade.stopTracking() }
                 .onFailure {
@@ -123,7 +111,6 @@ class MileageAppFunctions(
      * [LoggedExpense.requiresApproval] reflects this — no further confirmation is needed from the
      * user for the recording step itself.
      *
-     * @param appFunctionContext The execution context.
      * @param category One of: Food, Travel, Accommodation, Office Supplies, Communication,
      * Medical, Other. An unrecognized value is treated as "Other".
      * @param amountRupees The expense amount in rupees. Must be greater than zero.
@@ -131,11 +118,8 @@ class MileageAppFunctions(
      * @param note An optional free-text note about the expense.
      * @return The [LoggedExpense] that was recorded, including its generated id and approval status.
      */
-    @Suppress("UnusedParameter")
     @OptIn(ExperimentalUuidApi::class)
-    @AppFunction(isDescribedByKDoc = true)
     suspend fun logExpense(
-        appFunctionContext: AppFunctionContext,
         category: String,
         amountRupees: Double,
         merchantName: String = "",
@@ -171,12 +155,9 @@ class MileageAppFunctions(
      * Returns today's tracking and expense activity: distance tracked today, whether a trip is
      * currently active, and today's logged expense total/count.
      *
-     * @param appFunctionContext The execution context.
      * @return The current [TodaySummary].
      */
-    @Suppress("UnusedParameter")
-    @AppFunction(isDescribedByKDoc = true)
-    suspend fun getTodaySummary(appFunctionContext: AppFunctionContext): TodaySummary =
+    suspend fun getTodaySummary(): TodaySummary =
         withContext(Dispatchers.IO) {
             val payload = snapshotCache.read()
             val todayStartMs = todayStartEpochMs()

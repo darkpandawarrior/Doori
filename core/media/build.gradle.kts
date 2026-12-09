@@ -10,7 +10,7 @@ kotlin {
     android {
         namespace = "com.mileway.core.media"
         compileSdk {
-            version = release(37) { minorApiLevel = 1 }
+            version = release(37) { minorApiLevel = 2 }
         }
         minSdk = 30
         // V26 P26.CONV: enable JVM host execution of commonTest so the odometer OCR

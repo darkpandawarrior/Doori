@@ -7,7 +7,7 @@ kotlin {
     android {
         namespace = "com.mileway.feature.profile"
         compileSdk {
-            version = release(37) { minorApiLevel = 1 }
+            version = release(37) { minorApiLevel = 2 }
         }
         minSdk = 30
         // P4.2: Enable JVM host execution of commonTest for the AdvanceViewModel detail-load test.

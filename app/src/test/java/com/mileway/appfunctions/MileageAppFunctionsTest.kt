@@ -1,6 +1,5 @@
 package com.mileway.appfunctions
 
-import androidx.appfunctions.AppFunctionContext
 import com.mileway.FakeSnapshotCache
 import com.mileway.core.data.watch.WatchSyncPayload
 import com.mileway.feature.logging.model.ExpenseStatus
@@ -26,15 +25,13 @@ import kotlin.test.assertTrue
  * of this suite stays fast plain-JUnit.
  */
 class MileageAppFunctionsTest {
-    private val ctx: AppFunctionContext = mockk(relaxed = true)
-
     @Test
     fun `startTrackingTrip delegates to WatchFacade`() =
         runTest {
             val facade = mockk<WatchFacade>(relaxed = true)
             val functions = MileageAppFunctions(facade, ExpenseRepository(), FakeSnapshotCache())
 
-            functions.startTrackingTrip(ctx)
+            functions.startTrackingTrip()
 
             coVerify(exactly = 1) { facade.startTracking() }
         }
@@ -45,7 +42,7 @@ class MileageAppFunctionsTest {
             val facade = mockk<WatchFacade>(relaxed = true)
             val functions = MileageAppFunctions(facade, ExpenseRepository(), FakeSnapshotCache())
 
-            functions.stopTrackingTrip(ctx)
+            functions.stopTrackingTrip()
 
             coVerify(exactly = 1) { facade.stopTracking() }
         }
@@ -56,7 +53,7 @@ class MileageAppFunctionsTest {
             val repo = ExpenseRepository()
             val functions = MileageAppFunctions(mockk(relaxed = true), repo, FakeSnapshotCache())
 
-            val result = functions.logExpense(ctx, category = "Food", amountRupees = 500.0, merchantName = "Cafe")
+            val result = functions.logExpense(category = "Food", amountRupees = 500.0, merchantName = "Cafe")
 
             assertEquals("Food", result.category)
             assertEquals(ExpenseStatus.PENDING.name, result.status)
@@ -69,7 +66,7 @@ class MileageAppFunctionsTest {
         runTest {
             val functions = MileageAppFunctions(mockk(relaxed = true), ExpenseRepository(), FakeSnapshotCache())
 
-            val result = functions.logExpense(ctx, category = "Travel", amountRupees = 6000.0)
+            val result = functions.logExpense(category = "Travel", amountRupees = 6000.0)
 
             assertTrue(result.requiresApproval)
         }
@@ -79,7 +76,7 @@ class MileageAppFunctionsTest {
         runTest {
             val functions = MileageAppFunctions(mockk(relaxed = true), ExpenseRepository(), FakeSnapshotCache())
 
-            val result = functions.logExpense(ctx, category = "Not A Real Category", amountRupees = 100.0)
+            val result = functions.logExpense(category = "Not A Real Category", amountRupees = 100.0)
 
             assertEquals("Other", result.category)
         }
@@ -91,8 +88,8 @@ class MileageAppFunctionsTest {
             val cache = FakeSnapshotCache(WatchSyncPayload(todayKm = 12.5, isTracking = true))
             val functions = MileageAppFunctions(mockk(relaxed = true), repo, cache)
 
-            functions.logExpense(ctx, category = "Food", amountRupees = 200.0)
-            val summary = functions.getTodaySummary(ctx)
+            functions.logExpense(category = "Food", amountRupees = 200.0)
+            val summary = functions.getTodaySummary()
 
             assertEquals(12.5, summary.distanceKm)
             assertTrue(summary.isTracking)
@@ -117,7 +114,7 @@ class MileageAppFunctionsTest {
             )
             val functions = MileageAppFunctions(mockk(relaxed = true), repo, FakeSnapshotCache())
 
-            val summary = functions.getTodaySummary(ctx)
+            val summary = functions.getTodaySummary()
 
             assertEquals(0, summary.expenseCountToday)
             assertEquals(0.0, summary.expensesTodayRupees)

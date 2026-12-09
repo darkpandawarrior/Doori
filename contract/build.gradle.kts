@@ -25,7 +25,7 @@ kotlin {
     android {
         namespace = "com.mileway.contract"
         compileSdk {
-            version = release(37) { minorApiLevel = 1 }
+            version = release(37) { minorApiLevel = 2 }
         }
         minSdk = 30
         // Runs commonTest (the serialization round-trip test) on the JVM host too, mirroring

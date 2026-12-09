@@ -28,7 +28,7 @@ kotlin {
     android {
         namespace = "com.mileway.shared"
         compileSdk {
-            version = release(37) { minorApiLevel = 1 }
+            version = release(37) { minorApiLevel = 2 }
         }
         minSdk = 30
     }

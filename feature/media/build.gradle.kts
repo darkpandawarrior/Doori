@@ -6,7 +6,7 @@ kotlin {
     android {
         namespace = "com.mileway.feature.media"
         compileSdk {
-            version = release(37) { minorApiLevel = 1 }
+            version = release(37) { minorApiLevel = 2 }
         }
         minSdk = 30
         // Enable JVM host execution of commonTest so the filter/sort logic test runs in the gradle gate.

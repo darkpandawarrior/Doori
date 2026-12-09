@@ -1,7 +1,6 @@
 package com.mileway.appfunctions
 
 import android.app.Application
-import androidx.appfunctions.AppFunctionContext
 import androidx.appfunctions.AppFunctionInvalidArgumentException
 import com.mileway.FakeSnapshotCache
 import com.mileway.feature.logging.repository.ExpenseRepository
@@ -31,11 +30,10 @@ class MileageAppFunctionsInvalidArgumentTest {
     @Test
     fun `logExpense rejects a non-positive amount`() =
         runTest {
-            val ctx: AppFunctionContext = mockk(relaxed = true)
             val functions = MileageAppFunctions(mockk(relaxed = true), ExpenseRepository(), FakeSnapshotCache())
 
             assertFailsWith<AppFunctionInvalidArgumentException> {
-                functions.logExpense(ctx, category = "Food", amountRupees = 0.0)
+                functions.logExpense(category = "Food", amountRupees = 0.0)
             }
         }
 }
