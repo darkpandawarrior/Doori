@@ -1,6 +1,6 @@
 [versions]
-agp = "9.6.0-alpha03"
-kotlin = "2.5.0-Beta2"
+agp = "9.6.0-alpha08"
+kotlin = "2.5.0"
 material = "1.14.0"
 # NOT on the Compose Multiplatform train. org.jetbrains.compose.material:material-icons-extended is
 # frozen at 1.7.3 -- no 1.13.0-alpha01 exists for it. Bumping it to the plugin's version is a
@@ -28,7 +28,7 @@ koin = "4.2.2"
 # transitive on Gradle's highest-wins rule and goes INERT -- the drift is silent until a
 # dependency-guard baseline or a pixel diff catches it. Only material-icons-extended is exempt
 # (see materialIconsExtended above).
-compose-multiplatform = "1.13.0-beta02"
+compose-multiplatform = "1.13.0"
 # androidx.compose.runtime:runtime-annotation is an ANDROIDX artifact and follows the androidx
 # Compose train, not org.jetbrains.compose. It used to ride version.ref = "compose-multiplatform",
 # which only resolved because the two trains happened to share version strings -- 1.13.0-alpha01
