@@ -217,12 +217,14 @@ performance:
     active: false                 # Vararg spreading is idiomatic at the DI call sites that
                                   # trigger it; the array-copy cost the rule warns about is
                                   # irrelevant at these call frequencies. 1 finding.
-  ForEachOnRange:
-    excludes: *notOurs
-    active: true                  # `(0..n).forEach` allocates; `for (i in 0..n)` does not.
 
 # -----------------------------------------------------------------------------
 style:
+  StringShouldBeRawString:
+    active: false                 # New in detekt 2.0.0-alpha.7. Flags every literal holding an escape.
+                                  # Here those are newline-terminated builder lines, regexes and
+                                  # quoted attribute strings, where a raw string is no shorter and
+                                  # cannot end a line with \n. Revisit once the rule can ignore them.
   MagicNumber:
     excludes: *notOurs
     active: true

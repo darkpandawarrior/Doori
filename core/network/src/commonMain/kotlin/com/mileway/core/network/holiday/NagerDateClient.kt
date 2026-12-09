@@ -73,11 +73,7 @@ class NagerDateClient(
                             else -> {
                                 if (!response.status.isSuccess()) return@withLock HolidayCheck.Offline
                                 json.decodeFromString<List<PublicHoliday>>(response.bodyAsText()).also { rows ->
-                                    if (rows.any {
-                                            val validDate = isFxSourceDate(it.date) && it.date.startsWith(year)
-                                            !validDate || it.countryCode != countryCode || it.name.isBlank()
-                                        }
-                                    ) {
+                                    if (rows.any { it.isMalformed(year, countryCode) }) {
                                         return@withLock HolidayCheck.Offline
                                     }
                                 }
@@ -96,4 +92,13 @@ class NagerDateClient(
             }
         }
     }
+}
+
+private fun PublicHoliday.isMalformed(
+    year: String,
+    expectedCountry: String,
+): Boolean {
+    val validDate = isFxSourceDate(date) && date.startsWith(year)
+    val validRow = countryCode == expectedCountry && name.isNotBlank()
+    return !(validDate && validRow)
 }
