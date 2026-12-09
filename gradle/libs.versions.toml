@@ -60,7 +60,7 @@ peekaboo = "0.5.2"
 # V26 P26.AND.4: EXIF orientation correction ahead of OCR (androidx, Android-only — core:media's
 # commonMain contract stays platform-agnostic; a KMP-shared reader is table #12's future upgrade).
 exifinterface = "1.4.2"
-wormaceptor = "3.4.0"
+wormaceptor = "3.5.0"
 leakcanary = "3.0-alpha-9"
 paging = "3.5.3"
 glance = "1.3.0-alpha02"
@@ -69,13 +69,13 @@ biometric = "1.4.0-beta01"
 # Bumped WITH robolectric below, never apart: roborazzi renders through Robolectric, so a pixel
 # diff from one is unattributable if the other moved in the same commit. Kept out of the
 # Compose Multiplatform bump for the same reason.
-roborazzi = "1.76.0"
-datetimeWheelPicker = "1.4.0"
+roborazzi = "1.79.0"
+datetimeWheelPicker = "1.5.0"
 # V12 KMP storage + security
 napier = "2.7.1"
 # V11 KMP/CMP migration (verified coords in .ralph/kmp-migration-map.md)
 coil3 = "3.6.3"
-markdownRenderer = "0.45.0"
+markdownRenderer = "0.46.0"
 webviewMultiplatform = "2.0.3"
 # 0.16/0.17 rewrote the API MapLibreSurface.kt uses (MaplibreMap takes a MapState from
 # rememberMapState, layers live in its content lambda, camera moves are MapState methods, the
