@@ -14,6 +14,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  ci-guards:
+    uses: darkpandawarrior/kmp-build-logic/.github/workflows/ci-guards.yml@main
+
   build:
     name: Build & Test
     runs-on: ubuntu-latest
