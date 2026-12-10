@@ -214,6 +214,27 @@ subprojects {
 }
 
 // --------------------------------------------------------------------------
+// The Roborazzi baselines are an INPUT of the tests that compare against them.
+//
+// docs/screenshots is what :app, :wear and :widget verify against, and no Test task declared it. Replace or
+// corrupt a baseline and the test stayed UP-TO-DATE (or FROM-CACHE), so `verifyRoborazzi*` and `screenshotTest`
+// passed without opening one image. Measured 2026-12-11 on :widget: with the top half of widget_glance.png
+// inverted, `:widget:testDebugUnitTest UP-TO-DATE`, BUILD SUCCESSFUL. Keyed off the Roborazzi plugin, so a
+// module that has no screenshot suite is not made to re-run when a picture changes.
+// --------------------------------------------------------------------------
+subprojects {
+    pluginManager.withPlugin("io.github.takahirom.roborazzi") {
+        tasks.withType<Test>().configureEach {
+            inputs
+                .files(fileTree(rootProject.layout.projectDirectory.dir("docs/screenshots")) { include("**/*.png") })
+                .withPropertyName("roborazziBaselines")
+                .withPathSensitivity(PathSensitivity.RELATIVE)
+                .optional()
+        }
+    }
+}
+
+// --------------------------------------------------------------------------
 // Gradle Doctor, catches common build health issues (Rosetta, JDK mismatch,
 // Kotlin daemon fallback, Jetifier still on, etc.)
 // --------------------------------------------------------------------------
