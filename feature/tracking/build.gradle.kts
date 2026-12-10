@@ -7,7 +7,7 @@ kotlin {
     android {
         namespace = "com.mileway.feature.tracking"
         compileSdk {
-            version = release(37) { minorApiLevel = 1 }
+            version = release(37) { minorApiLevel = 2 }
         }
         minSdk = 30
         // Enable JVM host execution of commonTest so pipeline/policy tests run in the gradle gate.

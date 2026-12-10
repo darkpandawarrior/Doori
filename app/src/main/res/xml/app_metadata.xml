@@ -3,7 +3,7 @@
      (androidx.appfunctions). Not a user-visible screen — describes the app's whole AppFunctions
      surface once, so per-function KDoc doesn't need to repeat cross-function relationships. -->
 <AppFunctionAppMetadata xmlns:appfn="http://schemas.android.com/apk/androidx.appfunctions"
-    appfn:description="This app tracks mileage trips and logs expenses, offline-only.
+    appfn:instructions="This app tracks mileage trips and logs expenses, offline-only.
 
     Operational Patterns:
     - Call getTodaySummary first when asked about today's activity, before starting or logging

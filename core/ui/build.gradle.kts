@@ -14,7 +14,7 @@ kotlin {
     android {
         namespace = "com.mileway.core.ui"
         compileSdk {
-            version = release(37) { minorApiLevel = 1 }
+            version = release(37) { minorApiLevel = 2 }
         }
         minSdk = 30
         // V31 Z.5a: run commonTest on the JVM host so it counts toward the quality-gate's

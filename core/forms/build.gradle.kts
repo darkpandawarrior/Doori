@@ -7,7 +7,7 @@ kotlin {
     android {
         namespace = "com.mileway.core.forms"
         compileSdk {
-            version = release(37) { minorApiLevel = 1 }
+            version = release(37) { minorApiLevel = 2 }
         }
         minSdk = 30
         // Run commonTest on the Android JVM host (not desktopTest — now that this module depends on

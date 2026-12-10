@@ -44,7 +44,7 @@ class ReportPayoutRecoveryTest {
             val reportFile = File.createTempFile("l5-reports", ".db")
             val outboxFile = File.createTempFile("l5-outbox", ".db")
             val outboxDb =
-                Room
+                androidx.room3.Room
                     .databaseBuilder<OutboxDatabase>(name = outboxFile.path)
                     .setDriver(BundledSQLiteDriver())
                     .setQueryCoroutineContext(Dispatchers.Default)
@@ -113,7 +113,7 @@ class ReportPayoutRecoveryTest {
             val outboxFile = File.createTempFile("l5-outbox", ".db")
             val db = open(reportFile)
             val outboxDb =
-                Room
+                androidx.room3.Room
                     .databaseBuilder<OutboxDatabase>(name = outboxFile.path)
                     .setDriver(BundledSQLiteDriver())
                     .setQueryCoroutineContext(Dispatchers.Default)

@@ -7,7 +7,7 @@ import org.gradle.kotlin.dsl.configure
 /**
  * Convention plugin for an Android (non-KMP) Compose library module.
  *
- * Applies the AGP library + Compose-compiler plugins and the shared android config (compileSdk 37.1,
+ * Applies the AGP library + Compose-compiler plugins and the shared android config (compileSdk 37.2,
  * minSdk 30, Java 11, Compose enabled). Consuming modules declare only `android { namespace = "..." }`
  * + their dependencies. Used by the `:feature:*` modules until they move to KMP in Phase 3.
  */
@@ -21,7 +21,7 @@ class MilewayAndroidLibraryConventionPlugin : Plugin<Project> {
         configureComposeCompilerMetrics()
         extensions.configure<LibraryExtension> {
             compileSdk {
-                version = release(37) { minorApiLevel = 1 }
+                version = release(37) { minorApiLevel = 2 }
             }
             defaultConfig { minSdk = 30 }
             compileOptions {
