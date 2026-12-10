@@ -213,6 +213,9 @@ jobs:
       #      continue-on-error at the step level: only the boot case exits 0.
       - name: Run instrumented tests on Gradle Managed Device
         run: |
+          # Capture the emulator's logcat: a crashed instrumentation run reports only "Process crashed"
+          # with no stack, and GMD tears the device down before anything else can read it.
+          nohup bash -c 'while true; do "$ANDROID_HOME/platform-tools/adb" wait-for-device logcat -v threadtime >> "$GITHUB_WORKSPACE/gmd-logcat.txt" 2>&1; sleep 2; done' >/dev/null 2>&1 &
           gpu="-Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect"
           # NOTE: GitHub runs this with `bash -e`, so the gradle call MUST sit inside an `if` —
           # a bare `./gradlew …; code=$?` would abort the whole step on the first non-zero exit and
@@ -257,7 +260,9 @@ jobs:
         continue-on-error: true
         with:
           name: instrumented-test-results
-          path: '**/build/reports/androidTests/'
+          path: |
+            **/build/reports/androidTests/
+            gmd-logcat.txt
           retention-days: 2
 
   # iOS Kotlin/Native compile moved to .github/workflows/ios.yml (macOS runner, path-filtered)
