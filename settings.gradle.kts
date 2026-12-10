@@ -82,6 +82,10 @@ includeBuild("external/kmp-toolkit") {
         // AiSettingsSection/AiSettingsState — the Settings-screen AI card and the desktop
         // assistant both render.
         substitute(module("com.siddharth.kmp:designsystem")).using(project(":designsystem"))
+        // kmp-toolkit #93 split: the AI settings card lives here now (feature:profile, desktopApp).
+        substitute(module("com.siddharth.kmp:designsystem-ai")).using(project(":designsystem-ai"))
+        // designsystem-wallet-gms depends on this; Gradle needs the substitution to resolve it.
+        substitute(module("com.siddharth.kmp:designsystem-payments")).using(project(":designsystem-payments"))
     }
 }
 

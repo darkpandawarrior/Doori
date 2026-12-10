@@ -74,7 +74,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mileway.core.data.util.DateUtils
-import com.mileway.core.ui.platform.LocalReducedMotion
 import com.mileway.core.ui.resources.Res
 import com.mileway.core.ui.resources.tracking_insights_distance
 import com.mileway.core.ui.resources.tracking_plural_issues_found
@@ -93,6 +92,7 @@ import com.mileway.core.ui.resources.tracking_success_voucher
 import com.mileway.core.ui.resources.tracking_unit_km
 import com.mileway.core.ui.resources.tracking_voucher_create_button
 import com.mileway.core.ui.theme.DesignTokens
+import com.siddharth.kmp.designsystem.LocalReducedMotion
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource

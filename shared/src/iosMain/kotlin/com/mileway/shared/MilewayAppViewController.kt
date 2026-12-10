@@ -1,6 +1,5 @@
 package com.mileway.shared
 
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.window.ComposeUIViewController
 import com.mileway.core.common.AppLog
 import com.mileway.core.data.di.coreDataModule
@@ -9,7 +8,6 @@ import com.mileway.core.ui.di.coreUiModule
 import com.mileway.core.ui.di.initKoin
 import com.mileway.core.ui.di.iosAppModule
 import com.mileway.core.ui.platform.LocalManagerProvider
-import com.mileway.core.ui.platform.LocalReducedMotion
 import com.mileway.feature.advances.di.advancesModule
 import com.mileway.feature.agent.di.agentModule
 import com.mileway.feature.approvals.di.approvalsModule
@@ -36,12 +34,12 @@ import com.mileway.ui.auth.pinModule
 import com.mileway.ui.home.firstLoginBannerModule
 import com.mileway.ui.home.homeModule
 import com.mileway.ui.home.whatsNewModule
+import com.siddharth.kmp.designsystem.ProvideReducedMotion
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 import org.koin.mp.KoinPlatform
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
-import platform.UIKit.UIAccessibilityIsReduceMotionEnabled
 import platform.UIKit.UIApplicationDidBecomeActiveNotification
 import platform.UIKit.UIViewController
 
@@ -184,10 +182,8 @@ fun MilewayAppViewController(): UIViewController {
         queue = NSOperationQueue.mainQueue,
     ) { _ -> appSyncTrigger.onAppForeground() }
     return ComposeUIViewController {
-        // PLAN_V36 P6: one-shot read of the OS-level "Reduce Motion" accessibility toggle,
-        // mirroring the Android root's Settings.Global.ANIMATOR_DURATION_SCALE read — see
-        // LocalReducedMotion's KDoc for why this isn't observed live.
-        CompositionLocalProvider(LocalReducedMotion provides UIAccessibilityIsReduceMotionEnabled()) {
+        // kmp-toolkit's ProvideReducedMotion follows UIAccessibility's "Reduce Motion" live.
+        ProvideReducedMotion {
             LocalManagerProvider {
                 AppHost { MilewayApp() }
             }

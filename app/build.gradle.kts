@@ -616,6 +616,7 @@ dependencies {
     // Robolectric; feature:profile depends on these as `implementation`, not `api`, so they
     // aren't on :app's test classpath transitively.
     testImplementation("com.siddharth.kmp:designsystem:1.0.0")
+    testImplementation("com.siddharth.kmp:designsystem-ai:1.0.0")
     testImplementation("com.siddharth.kmp:llm-chat:1.0.0")
     testImplementation(libs.room.testing)
     // G11: Glance render test (host-side, runs in the JVM gate via Robolectric).

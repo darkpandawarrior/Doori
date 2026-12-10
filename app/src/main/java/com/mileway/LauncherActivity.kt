@@ -2,7 +2,6 @@ package com.mileway
 
 import android.content.Intent
 import android.os.Bundle
-import android.provider.Settings
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -15,7 +14,6 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,7 +23,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mileway.core.common.deeplink.DeepLinkRouter
 import com.mileway.core.common.deeplink.DeepLinkValidator
@@ -37,7 +34,6 @@ import com.mileway.core.data.session.SessionState
 import com.mileway.core.network.config.ConfigProvider
 import com.mileway.core.ui.platform.LocalAnalyticsHelper
 import com.mileway.core.ui.platform.LocalManagerProvider
-import com.mileway.core.ui.platform.LocalReducedMotion
 import com.mileway.core.ui.platform.MaintenanceGate
 import com.mileway.core.ui.platform.UpdateGate
 import com.mileway.core.ui.platform.isUnderMaintenance
@@ -55,6 +51,7 @@ import com.mileway.ui.auth.SplashScreen
 import com.mileway.ui.auth.rememberPermissionsController
 import com.mileway.ui.toAppRoute
 import com.siddharth.kmp.appshell.AnalyticsEvent
+import com.siddharth.kmp.designsystem.ProvideReducedMotion
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.getKoin
 import org.koin.compose.koinInject
@@ -239,18 +236,11 @@ private fun AppEntry(
         nextStageForSession(session, stage, mfaRequired)?.let { stage = it }
     }
 
-    // PLAN_V36 P6: one-shot read of the system "remove animations" developer/accessibility
-    // setting, seeded here (not observed live — see LocalReducedMotion's KDoc) so every screen
-    // under it can read LocalReducedMotion.current with no expect/actual at the call site.
-    val context = LocalContext.current
-    val reducedMotion =
-        remember(context) {
-            Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
-        }
-
-    // PF.4: seed the Activity-scoped platform managers (in-app update / review / share / …) so any
-    // shared screen can read them via `LocalAppReviewManager.current` with no expect/actual at the call site.
-    CompositionLocalProvider(LocalReducedMotion provides reducedMotion) {
+    // kmp-toolkit's ProvideReducedMotion reads the same "remove animations" switch
+    // (ANIMATOR_DURATION_SCALE == 0) and, unlike the one-shot read it replaces, follows it live.
+    ProvideReducedMotion {
+        // PF.4: seed the Activity-scoped platform managers (in-app update / review / share / …) so any
+        // shared screen can read them via `LocalAppReviewManager.current` with no expect/actual at the call site.
         LocalManagerProvider {
             // CF.2: one representative event showing the AnalyticsSink wiring end to end — fires once
             // per stage transition into the app shell (LocalAnalyticsHelper resolves to a real Koin

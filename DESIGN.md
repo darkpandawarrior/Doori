@@ -108,7 +108,7 @@ with `MilewayDomainTheme`. Reference renders: `docs/screenshots/`. Web marketing
 
 ## Motion
 
-`DesignTokens.Motion`: INSTANT 0, QUICK 120, STANDARD 220, DELIBERATE 400 ms, with
+`DesignTokens.Motion`: INSTANT 0, QUICK 120, STANDARD 220, DELIBERATE 420 ms (the three non-zero values are kmp-toolkit's scale), with
 `FastOutSlowInEasing` standard, `LinearOutSlowInEasing` decelerate, `FastOutLinearInEasing`
 accelerate. Motion is quiet; nothing animates just to decorate a number.
 

@@ -41,7 +41,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.mileway.core.ui.platform.LocalReducedMotion
 import com.mileway.core.ui.resources.Res
 import com.mileway.core.ui.resources.core_cd_back
 import com.mileway.core.ui.resources.whatsnew_empty_subtitle
@@ -53,6 +52,7 @@ import com.mileway.core.ui.theme.DesignTokens
 import com.mileway.feature.whatsnew.ui.components.WhatsNewEntryCard
 import com.mileway.feature.whatsnew.viewmodel.WhatsNewListUiState
 import com.mileway.feature.whatsnew.viewmodel.WhatsNewListViewModel
+import com.siddharth.kmp.designsystem.LocalReducedMotion
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 

@@ -78,6 +78,9 @@ kotlin {
                 // Real tracking math (Kalman smoothing, path simplification) — the toolkit module
                 // already publishes a wasmJs target, so the demo drive runs the production pipeline.
                 implementation("com.siddharth.kmp:location:1.0.0")
+                // core/ui's DesignTokens.kt (compiled above) aliases its motion durations to the toolkit's
+                // one scale; the toolkit designsystem publishes a wasmJs target.
+                implementation("com.siddharth.kmp:designsystem:1.0.0")
             }
         }
 

@@ -37,4 +37,8 @@ class FakeOpOutbox : OpOutbox {
     ) = Unit
 
     override suspend fun requeue(id: String) = Unit
+
+    override suspend fun discard(id: String) = Unit
+
+    override suspend fun clear() = Unit
 }

@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.siddharth.kmp.designsystem.DesignTokens as ToolkitTokens
 
 /**
  * Design tokens for Compose UI.
@@ -101,14 +102,17 @@ object DesignTokens {
         /** No animation — for the state changes the rule above forbids animating at all. */
         const val INSTANT = 0
 
+        // The three durations are kmp-toolkit's one scale (120/220/420 ms), aliased so call sites keep
+        // their names. DELIBERATE was 400 here; it is 420 now.
+
         /** Small, frequent transitions: a chip recolouring, an icon rotating, a ripple. */
-        const val QUICK = 120
+        const val QUICK = ToolkitTokens.Motion.FAST_MS
 
         /** The default for most enter/exit and color/scale transitions. */
-        const val STANDARD = 220
+        const val STANDARD = ToolkitTokens.Motion.MEDIUM_MS
 
         /** A larger surface change that benefits from being visible: a card expanding, a sheet. */
-        const val DELIBERATE = 400
+        const val DELIBERATE = ToolkitTokens.Motion.SLOW_MS
 
         /** Material's standard curve — transitions that both start and end already in motion. */
         val standardEasing: Easing = FastOutSlowInEasing

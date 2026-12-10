@@ -52,6 +52,8 @@ kotlin {
             }
             implementation("com.siddharth.kmp:llm-chat:1.0.0")
             implementation("com.siddharth.kmp:designsystem:1.0.0")
+            // AiSettingsSection/AiSettingsState moved out of :designsystem (kmp-toolkit #93).
+            implementation("com.siddharth.kmp:designsystem-ai:1.0.0")
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
