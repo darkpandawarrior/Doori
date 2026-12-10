@@ -112,4 +112,4 @@ Counted today outside `external/`: **3,315 `@Test` methods in 485 files** (`grep
 - The iOS app is a subset: it hosts `MilewayApp()` with Home, Track, Spends, Travel and More. The full Compose navigation host is Android-only, and a few detail screens are not wired on iOS.
 - Store workflows (Play, F-Droid, Amazon, Huawei, Samsung, Indus, Aptoide) exist and do nothing until their secrets are set. Uptodown has no submission API.
 
-The same toolkit sits under [PaymentsLab-KMP](https://github.com/darkpandawarrior/PaymentsLab-KMP) and [Gaddi](https://github.com/darkpandawarrior/Gaddi). There is a [case study](https://cv-siddharth.vercel.app/project/doori), and `pages.yml` builds a project page from `site/`.
+The same toolkit sits under [PaymentsLab-KMP](https://github.com/darkpandawarrior/PaymentsLab-KMP) and [Gaddi](https://github.com/darkpandawarrior/Gaddi). There is a [case study](https://siddharth-pandalai.vercel.app/project/doori), and `pages.yml` builds a project page from `site/`.
