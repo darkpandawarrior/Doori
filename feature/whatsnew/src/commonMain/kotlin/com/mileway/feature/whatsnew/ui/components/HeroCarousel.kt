@@ -46,7 +46,6 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.mileway.core.ui.platform.LocalReducedMotion
 import com.mileway.core.ui.resources.Res
 import com.mileway.core.ui.resources.whatsnew_cd_next_media
 import com.mileway.core.ui.resources.whatsnew_cd_previous_media
@@ -54,6 +53,7 @@ import com.mileway.core.ui.resources.whatsnew_cd_thumbnail
 import com.mileway.core.ui.resources.whatsnew_detail_step
 import com.mileway.core.ui.theme.DesignTokens
 import com.mileway.feature.whatsnew.model.WhatsNewMedia
+import com.siddharth.kmp.designsystem.LocalReducedMotion
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.ExperimentalResourceApi

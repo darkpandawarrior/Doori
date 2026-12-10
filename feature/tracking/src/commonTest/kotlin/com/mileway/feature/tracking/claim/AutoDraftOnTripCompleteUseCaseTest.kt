@@ -246,4 +246,8 @@ private class TestOutbox(
     ) = Unit
 
     override suspend fun requeue(id: String) = Unit
+
+    override suspend fun discard(id: String) = Unit
+
+    override suspend fun clear() = Unit
 }

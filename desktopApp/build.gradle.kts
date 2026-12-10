@@ -71,6 +71,7 @@ kotlin {
                 implementation("com.siddharth.kmp:ai:1.0.0")
                 implementation("com.siddharth.kmp:llm-chat:1.0.0")
                 implementation("com.siddharth.kmp:designsystem:1.0.0")
+                implementation("com.siddharth.kmp:designsystem-ai:1.0.0")
                 // AiResult<T>/AiFailure/fold — CloudOnDeviceLlm.generate()'s return type.
                 implementation("com.siddharth.kmp:result:1.0.0")
             }

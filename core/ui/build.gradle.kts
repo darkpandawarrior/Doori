@@ -67,6 +67,10 @@ kotlin {
             // non-atomic `_state.value = _state.value.reducer()` race). api() so every downstream
             // feature module resolving com.mileway.core.ui.mvi... transitively sees the new package.
             api("com.siddharth.kmp:mvi-core:1.0.0")
+            // LocalReducedMotion / ProvideReducedMotion and the motion tokens: the toolkit owns the one
+            // copy. api, because the root composables in :app and :shared and several feature modules
+            // read LocalReducedMotion without declaring the toolkit themselves.
+            api("com.siddharth.kmp:designsystem:1.0.0")
         }
         commonTest.dependencies {
             implementation(kotlin("test"))

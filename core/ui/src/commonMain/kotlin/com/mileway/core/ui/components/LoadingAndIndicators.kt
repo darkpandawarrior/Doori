@@ -58,11 +58,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mileway.core.ui.platform.LocalReducedMotion
 import com.mileway.core.ui.resources.Res
 import com.mileway.core.ui.resources.action_retry
 import com.mileway.core.ui.resources.core_cd_error
 import com.mileway.core.ui.theme.DesignTokens
+import com.siddharth.kmp.designsystem.LocalReducedMotion
 import org.jetbrains.compose.resources.stringResource
 
 // =============================================================================

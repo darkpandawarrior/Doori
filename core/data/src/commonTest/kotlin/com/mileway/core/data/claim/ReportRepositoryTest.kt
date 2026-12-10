@@ -271,6 +271,14 @@ private class FakeOpOutbox : OpOutbox {
     ) = Unit
 
     override suspend fun requeue(id: String) = Unit
+
+    override suspend fun discard(id: String) {
+        entries.value = entries.value.filterNot { it.id == id }
+    }
+
+    override suspend fun clear() {
+        entries.value = emptyList()
+    }
 }
 
 private class FakeStatementImportDao(
