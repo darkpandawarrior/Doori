@@ -14,7 +14,7 @@ I wrote it to put the location engineering, offline-first design and module stru
 <!-- /AUTOGEN:badges -->
 
 <!-- AUTOGEN:stats -->
-> **At a glance**, **52-module** clean architecture: **36 local** (13 feature · 12 core) + **16 composed** via `includeBuild(external/kmp-toolkit)`, Room schema **v50**, **425** host-rendered Roborazzi screenshots (JVM, no emulator). *Numbers auto-generated from `settings.gradle.kts` by `scripts/gen-readme.sh`.*
+> **At a glance**, **54-module** clean architecture: **36 local** (13 feature · 12 core) + **18 composed** via `includeBuild(external/kmp-toolkit)`, Room schema **v50**, **425** host-rendered Roborazzi screenshots (JVM, no emulator). *Numbers auto-generated from `settings.gradle.kts` by `scripts/gen-readme.sh`.*
 <!-- /AUTOGEN:stats -->
 
 ![Tracking a trip, from the start screen to the submitted summary](docs/gifs/track_a_trip.gif)
