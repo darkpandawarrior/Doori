@@ -10,7 +10,7 @@ I wrote it to put the location engineering, offline-first design and module stru
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white)
 ![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.13.0-4285F4?logo=jetpackcompose&logoColor=white)
 ![AGP](https://img.shields.io/badge/AGP-9.6.0--alpha08-3DDC84?logo=android&logoColor=white)
-![Gradle](https://img.shields.io/badge/Gradle-9.9.3-02303A?logo=gradle&logoColor=white)
+![Gradle](https://img.shields.io/badge/Gradle-9.9.4-02303A?logo=gradle&logoColor=white)
 <!-- /AUTOGEN:badges -->
 
 <!-- AUTOGEN:stats -->
