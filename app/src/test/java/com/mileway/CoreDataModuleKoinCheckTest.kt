@@ -7,10 +7,10 @@ import com.mileway.core.data.watch.WatchSyncBridge
 import io.mockk.mockk
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.koinApplication
 import org.koin.dsl.module
 import org.koin.test.check.checkModules
-import org.koin.android.ext.koin.androidContext
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
