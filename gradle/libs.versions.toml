@@ -1,5 +1,5 @@
 [versions]
-agp = "9.6.0-alpha08"
+agp = "9.6.0-alpha09"
 kotlin = "2.5.0"
 material = "1.14.0"
 # NOT on the Compose Multiplatform train. org.jetbrains.compose.material:material-icons-extended is
