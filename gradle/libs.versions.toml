@@ -85,7 +85,7 @@ webviewMultiplatform = "2.0.3"
 # An Android render runtime is mandatory (maplibre-compose-android brings the FFI bindings but no
 # renderer): the OpenGL runtime is declared below and wired in core/maps-maplibre/build.gradle.kts.
 maplibreCompose = "0.21.0"
-ktor = "3.6.2"
+ktor = "3.6.3"
 # PLAN_V33 B1: :server (JVM-only Ktor backend) — Exposed/JDBC drivers/logging pinned fresh, no
 # prior catalog entry existed for any of these.
 exposed = "1.6.1"
