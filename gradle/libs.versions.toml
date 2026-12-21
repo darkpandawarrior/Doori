@@ -71,7 +71,7 @@ biometric = "1.4.0"
 # Bumped WITH robolectric below, never apart: roborazzi renders through Robolectric, so a pixel
 # diff from one is unattributable if the other moved in the same commit. Kept out of the
 # Compose Multiplatform bump for the same reason.
-roborazzi = "1.81.0"
+roborazzi = "1.82.0"
 datetimeWheelPicker = "1.5.0"
 # V12 KMP storage + security
 napier = "2.7.1"
